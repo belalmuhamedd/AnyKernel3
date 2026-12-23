@@ -4,22 +4,21 @@
 ### AnyKernel setup
 # global properties
 properties() { '
-kernel.string= Daisy KSU kernel
+kernel.string=KernelSU-Next for Miatoll (SM6250)
 do.devicecheck=1
 do.modules=0
-do.systemless=1
+do.systemless=0
 do.cleanup=1
 do.cleanuponabort=0
-device.name1=daisy
-device.name2=
-device.name3=
-device.name4=
-device.name5=
-supported.versions=10-16
+device.name1=miatoll
+device.name2=curtana
+device.name3=joyeuse
+device.name4=excalibur
+device.name5=gram
+supported.versions=15
 supported.patchlevels=
 supported.vendorpatchlevels=
 '; } # end properties
-
 
 ### AnyKernel install
 ## boot files attributes
@@ -38,9 +37,12 @@ PATCH_VBMETA_FLAG=auto;
 . tools/ak3-core.sh;
 
 # boot install
-dump_boot; 
+dump_boot;
 
-# (All the legacy "tuna" code has been removed from here)
+# ----------------------------------------------------------------------------- #
+# Ramdisk changes:                                                              #
+#  - Intentionally left blank for LineageOS 22.2 / Android 15 compatibility     #
+# ----------------------------------------------------------------------------- #
 
-write_boot; 
+write_boot;
 ## end boot install
